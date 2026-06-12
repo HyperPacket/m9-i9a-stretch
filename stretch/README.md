@@ -34,3 +34,4 @@ A small command-line tool that takes a fixed-vocabulary natural-language intent 
 ## Design Notes
 - **Direct local query**: The script uses `rdflib` to parse `data/publications.ttl` locally in memory for each run. This approach means you don't have to start up the Fuseki Docker container. It's perfectly viable for a small static graph and enables instant feedback on the CLI without managing external services.
 - **Prefix stripping**: The `query.py` script formats IRIs matching the default `aispire` namespace down to standard prefix notation (e.g., `:author000`) before printing, producing clean outputs matching typical integration patterns.
+ 
