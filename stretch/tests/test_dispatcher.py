@@ -9,10 +9,12 @@ sys.path.insert(0, os.path.abspath(os.path.dirname(os.path.dirname(__file__))))
 from query import execute_intent, INTENTS
 
 def test_unknown_intent_exits_nonzero():
+    stretch_dir = os.path.dirname(os.path.dirname(__file__))
     result = subprocess.run(
         [sys.executable, "query.py", "invalid intent"],
         capture_output=True,
-        text=True
+        text=True,
+        cwd=stretch_dir
     )
     assert result.returncode != 0
     assert "Unknown intent" in result.stderr
